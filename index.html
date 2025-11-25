@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenPaws</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background-color: #2d2d2d;
+            padding: 10px;
+        }
+
+        .browser-container {
+            max-width: 380px;
+            margin: 0 auto;
+            background-color: #1e1e1e;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+        }
+
+        .browser-header {
+            background-color: #1e1e1e;
+            padding: 12px 16px;
+            border-bottom: 1px solid #3a3a3a;
+        }
+
+        .route {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #e0e0e0;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .play-icon {
+            width: 0;
+            height: 0;
+            border-left: 6px solid #e0e0e0;
+            border-top: 4px solid transparent;
+            border-bottom: 4px solid transparent;
+        }
+
+        .device-info {
+            color: #888;
+            font-size: 12px;
+            padding-left: 14px;
+        }
+
+        .page-content {
+            background-color: #e8d4bf;
+            min-height: 600px;
+            overflow-y: auto;
+            max-height: 800px;
+        }
+
+        /* Header Navigation */
+        .top-nav {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            padding: 12px 20px 8px;
+        }
+
+        .top-nav-btn {
+            background-color: #7fb8a8;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 4px;
+            color: #1a1a1a;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        /* Logo Section */
+        .logo-section {
+            padding: 20px 20px 12px;
+        }
+
+        .logo {
+            font-size: 48px;
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1;
+            letter-spacing: -0.5px;
+        }
+
+        .tagline {
+            font-size: 15px;
+            color: #2a2a2a;
+            margin-top: 4px;
+        }
+
+        /* Button Row */
+        .btn-row {
+            display: flex;
+            gap: 10px;
+            padding: 0 20px 16px;
+        }
+
+        .btn-primary {
+            background-color: #7fb8a8;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 4px;
+            color: #1a1a1a;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        /* Info Box */
+        .info-box {
+            background-color: #d4c4ad;
+            margin: 0 20px 16px;
+            padding: 18px;
+            border-radius: 6px;
+        }
+
+        .info-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+        }
+
+        .info-text {
+            font-size: 12px;
+            line-height: 1.6;
+            color: #2a2a2a;
+        }
+
+        /* Hero Image */
+        .hero-img {
+            margin: 0 20px 20px;
+            height: 180px;
+            background: linear-gradient(135deg, #f5f2eb 0%, #e5ddd0 100%);
+            border-radius: 6px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-img::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(to top, rgba(200,180,150,0.2), transparent);
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a1a;
+            text-align: center;
+            margin: 24px 0 16px;
+        }
+
+        /* Location Cards */
+        .location-card {
+            background-color: #f5f3ed;
+            margin: 0 20px 16px;
+            padding: 20px;
+            border-radius: 6px;
+        }
+
+        .location-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+        }
+
+        .location-address {
+            font-size: 12px;
+            line-height: 1.7;
+            color: #4a4a4a;
+            margin-bottom: 12px;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 140px;
+            background: linear-gradient(135deg, #cfe3f0 0%, #e0edf5 100%);
+            border-radius: 6px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .map-pin-wrapper {
+            position: relative;
+            width: 32px;
+            height: 40px;
+        }
+
+        .map-pin-red {
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            background-color: #ea4335;
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg);
+            top: 0;
+            left: 0;
+        }
+
+        .map-pin-blue {
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            background-color: #4285f4;
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg);
+            top: 0;
+            left: 0;
+        }
+
+        .map-pin-center {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background-color: #fff;
+            border-radius: 50%;
+            top: 10px;
+            left: 10px;
+        }
+
+        .location-btn {
+            background-color: #2a2a2a;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        /* Testimonial */
+        .testimonial {
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .testimonial-text {
+            font-size: 16px;
+            line-height: 1.5;
+            color: #1a1a1a;
+            margin-bottom: 16px;
+            font-style: normal;
+        }
+
+        .testimonial-author {
+            font-size: 13px;
+            color: #3a3a3a;
+            font-weight: 600;
+        }
+
+        .testimonial-role {
+            font-size: 11px;
+            color: #6a6a6a;
+            margin-top: 2px;
+        }
+
+        /* Mission Box */
+        .mission-box {
+            background-color: #f5f3ed;
+            margin: 20px 20px;
+            padding: 20px;
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .mission-content {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .mission-text {
+            flex: 1;
+        }
+
+        .mission-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+        }
+
+        .mission-desc {
+            font-size: 11px;
+            line-height: 1.6;
+            color: #3a3a3a;
+        }
+
+        .mission-img {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #d4c4ad 0%, #c4b49d 100%);
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 24px 20px 32px;
+            text-align: center;
+        }
+
+        .cta-text {
+            font-size: 14px;
+            color: #1a1a1a;
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            background-color: #7fb8a8;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 4px;
+            color: #1a1a1a;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        /* Products Page */
+        .products-header {
+            padding: 24px 20px 16px;
+            text-align: center;
+        }
+
+        .products-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .product-item {
+            background-color: #fff;
+            margin: 0 20px 12px;
+            padding: 16px;
+            border-radius: 6px;
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .product-text {
+            flex: 1;
+        }
+
+        .product-name {
+            font-size: 14px;
+            font-weight: 600;
+            font-style: italic;
+            color: #1a1a1a;
+            margin-bottom: 6px;
+        }
+
+        .product-desc {
+            font-size: 11px;
+            line-height: 1.5;
+            color: #5a5a5a;
+        }
+
+        .product-img {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #f5f2eb 0%, #e5ddd0 100%);
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+
+        .order-section {
+            background-color: #d4c8e8;
+            margin: 20px 20px;
+            padding: 50px 20px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .order-icon {
+            width: 50px;
+            height: 50px;
+            background-color: #a08cc8;
+            margin: 0 auto 16px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .order-title {
+            font-size: 16px;
+            font-weight: 600;
+            font-style: italic;
+            color: #1a1a1a;
+        }
+
+        /* About Page */
+        .about-hero {
+            height: 140px;
+            margin: 0 20px 20px;
+            background: linear-gradient(135deg, #a0b098 0%, #b0c0a8 100%);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-hero-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .story-section {
+            padding: 0 20px 20px;
+        }
+
+        .story-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+        }
+
+        .story-text {
+            font-size: 11px;
+            line-height: 1.7;
+            color: #3a3a3a;
+            margin-bottom: 10px;
+        }
+
+        .story-list {
+            font-size: 11px;
+            line-height: 1.8;
+            color: #3a3a3a;
+            margin-left: 18px;
+        }
+
+        .story-list li {
+            margin-bottom: 4px;
+        }
+
+        .values-section {
+            padding: 0 20px 20px;
+        }
+
+        .values-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a1a1a;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .value-item {
+            text-align: center;
+        }
+
+        .value-name {
+            font-size: 12px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 6px;
+        }
+
+        .value-desc {
+            font-size: 10px;
+            line-height: 1.4;
+            color: #5a5a5a;
+            margin-bottom: 10px;
+        }
+
+        .value-img {
+            width: 100%;
+            height: 90px;
+            background: linear-gradient(135deg, #f5f2eb 0%, #e5ddd0 100%);
+            border-radius: 6px;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="browser-container">
+        <!-- HOME PAGE -->
+        <div id="home" class="page active">
+            <div class="browser-header">
+                <div class="route">
+                    <div class="play-icon"></div>
+                    <span>Home</span>
+                </div>
+                <div class="device-info">Desktop · Primary</div>
+            </div>
+            <div class="page-content">
+                <div class="top-nav">
+                    <button class="top-nav-btn" onclick="showPage('about')">About</button>
+                    <button class="top-nav-btn" onclick="showPage('products')">Products</button>
+                </div>
+                <div class="logo-section">
+                    <div class="logo">ZenPaws</div>
+                    <div class="tagline">Natural care for Happier Pets.</div>
+                </div>
+                <div class="btn-row">
+                    <button class="btn-primary">Shop Products</button>
+                    <button class="btn-primary">Learn More</button>
+                </div>
+                <div class="info-box">
+                    <div class="info-title">Why Us?</div>
+                    <div class="info-text">Each of our products is carefully formulated, with ingredients that are 100% natural and ethically sourced. Our products are made with clean ingredients, real wellness benefits, and eco-friendly materials, you.</div>
+                </div>
+                <div class="hero-img"></div>
+                <div class="section-title">Our Locations</div>
+                <div class="location-card">
+                    <div class="location-title">Location #1</div>
+                    <div class="location-address">
+                        Sarah Lane<br>
+                        1432 N 18th St<br>
+                        Charlotte, NC 28203
+                    </div>
+                    <div class="map-container">
+                        <div class="map-pin-wrapper">
+                            <div class="map-pin-red">
+                                <div class="map-pin-center"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="location-btn">Get Directions ></button>
+                </div>
+                <div class="location-card">
+                    <div class="location-title">Location #2</div>
+                    <div class="location-address">
+                        Cole & Lynn Place<br>
+                        308 W Tremont Ave<br>
+                        Charlotte, NC 28203
+                    </div>
+                    <div class="map-container">
+                        <div class="map-pin-wrapper">
+                            <div class="map-pin-red">
+                                <div class="map-pin-center"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="location-btn">Get Directions ></button>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-text">"My cat actually sits still for grooming now. I didn't know magic was included in the product line."</div>
+                    <div class="testimonial-author">Jane Doe</div>
+                    <div class="testimonial-role">Customer</div>
+                </div>
+                <div class="mission-box">
+                    <div class="mission-content">
+                        <div class="mission-text">
+                            <div class="mission-title">Our Mission</div>
+                            <div class="mission-desc">At ZenPaws, we believe every pet deserves gentle, natural care. Our products are designed to support comfort, wellness, and joy for pets and the people who love them.</div>
+                        </div>
+                        <div class="mission-img"></div>
+                    </div>
+                </div>
+                <div class="cta-section">
+                    <div class="cta-text">Ready to Give Your Pet the Care They Deserve?</div>
+                    <div class="cta-buttons">
+                        <button class="cta-btn">Learn More</button>
+                        <button class="cta-btn">Shop Products</button>
+                        <button class="cta-btn">Book To Day</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRODUCTS PAGE -->
+        <div id="products" class="page">
+            <div class="browser-header">
+                <div class="route">
+                    <div class="play-icon"></div>
+                    <span>/products</span>
+                </div>
+                <div class="device-info">Desktop · Primary</div>
+            </div>
+            <div class="page-content">
+                <div class="top-nav">
+                    <button class="top-nav-btn" onclick="showPage('about')">About</button>
+                    <button class="top-nav-btn" onclick="showPage('home')">Home</button>
+                </div>
+                <div class="logo-section">
+                    <div class="logo">ZenPaws</div>
+                </div>
+                <div class="products-header">
+                    <div class="products-title">Our Products</div>
+                </div>
+                <div class="product-item">
+                    <div class="product-text">
+                        <div class="product-name">Calming Chamomile Shampoo</div>
+                        <div class="product-desc">Soothes sensitive skin and soften coats using gentle botanicals.</div>
+                    </div>
+                    <div class="product-img"></div>
+                </div>
+                <div class="product-item">
+                    <div class="product-text">
+                        <div class="product-name">Paw Rescue Balm</div>
+                        <div class="product-desc">A rich blend of shea butter and vitamin E that protects and heals cracked paws from dryness.</div>
+                    </div>
+                    <div class="product-img"></div>
+                </div>
+                <div class="product-item">
+                    <div class="product-text">
+                        <div class="product-name">Zen Crunch Biscuits</div>
+                        <div class="product-desc">Crunchy, nutritious, and offers costs using gentle botanical ingredients.</div>
+                    </div>
+                    <div class="product-img"></div>
+                </div>
+                <div class="product-item">
+                    <div class="product-text">
+                        <div class="product-name">Calm & Comfort Soft Chews</div>
+                        <div class="product-desc">Help reduce stress during storms, grooming, or travel.</div>
+                    </div>
+                    <div class="product-img"></div>
+                </div>
+                <div class="product-item">
+                    <div class="product-text">
+                        <div class="product-name">FreshMint Dental Sticks</div>
+                        <div class="product-desc">Support truly hygiene with natural mint and parsley.</div>
+                    </div>
+                    <div class="product-img"></div>
+                </div>
+                <div class="product-item">
+                    <div class="product-text">
+                        <div class="product-name">Joint & Mobility Support Chews</div>
+                        <div class="product-desc">Support long-term hygiene with natural mint and parsley.</div>
+                    </div>
+                    <div class="product-img"></div>
+                </div>
+                <div class="order-section">
+                    <div class="order-icon">📋</div>
+                    <div class="order-title">Place an Order</div>
+                </div>
+                <div class="mission-box">
+                    <div class="mission-content">
+                        <div class="mission-text">
+                            <div class="mission-title">Our Mission</div>
+                            <div class="mission-desc">At ZenPaws, we believe every pet deserves gentle, natural care. Our products are designed to support comfort, wellness, and joy for pets and the people who love them.</div>
+                        </div>
+                        <div class="mission-img"></div>
+                    </div>
+                </div>
+                <div class="cta-section">
+                    <div class="cta-text">Ready to Give Your Pet the Care They Deserve?</div>
+                    <div class="cta-buttons">
+                        <button class="cta-btn">Learn More</button>
+                        <button class="cta-btn">Book To Game</button>
+                        <button class="cta-btn">Book To Day</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABOUT PAGE -->
+        <div id="about" class="page">
+            <div class="browser-header">
+                <div class="route">
+                    <div class="play-icon"></div>
+                    <span>/about</span>
+                </div>
+                <div class="device-info">Desktop · Primary</div>
+            </div>
+            <div class="page-content">
+                <div class="top-nav">
+                    <button class="top-nav-btn" onclick="showPage('products')">Products</button>
+                    <button class="top-nav-btn" onclick="showPage('home')">Home</button>
+                </div>
+                <div class="logo-section">
+                    <div class="logo">ZenPaws</div>
+                </div>
+                <div class="about-hero">
+                    <div class="about-hero-title">About Us</div>
+                </div>
+                <div class="story-section">
+                    <div class="story-title">Our Story</div>
+                    <p class="story-text">ZenPaws was born out of love for pets, natural quality, ethical products that support their well-being. After seeing how harsh chemicals affected our own pets, we set out to create a line of care essentials made with clean ingredients, thoughtful formulations, and comfort in mind.</p>
+                    <p class="story-text">Today, ZenPaws focuses on:</p>
+                    <ul class="story-list">
+                        <li>Wellness-focused ingredients</li>
+                        <li>Transparent and gentle sourcing</li>
+                        <li>Products loved by real pet families</li>
+                        <li>Simple wellness that stays with them</li>
+                    </ul>
+                </div>
+                <div class="values-section">
+                    <div class="values-title">Our Values</div>
+                    <div class="values-grid">
+                        <div class="value-item">
+                            <div class="value-name">Clean Ingredients</div>
+                            <div class="value-desc">Only nature's best, no toxic materials.</div>
+                            <div class="value-img"></div>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-name">Gentle care</div>
+                            <div class="value-desc">Designed with sensitive pets, coats, and noses.</div>
+                            <div class="value-img"></div>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-name">Ethical Sourcing</div>
+                            <div class="value-desc">We value animal welfare and being.</div>
+                            <div class="value-img"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mission-box">
+                    <div class="mission-content">
+                        <div class="mission-text">
+                            <div class="mission-title">Our Mission</div>
+                            <div class="mission-desc">At ZenPaws, we believe every pet deserves gentle, natural care. Our products are designed to support comfort, wellness, and joy for pets and the people who love them.</div>
+                        </div>
+                        <div class="mission-img"></div>
+                    </div>
+                </div>
+                <div class="cta-section">
+                    <div class="cta-text">Ready to Give Your Pet the Care They Deserve?</div>
+                    <div class="cta-buttons">
+                        <button class="cta-btn">Shop Products</button>
+                        <button class="cta-btn">Book To Game</button>
+                        <button class="cta-btn">Book To Day</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showPage(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(page).classList.add('active');
+        }
+    </script>
+</body>
+</html>
